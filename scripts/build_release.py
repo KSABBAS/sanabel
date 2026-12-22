@@ -13,6 +13,7 @@ Then copies the folder to Drive (Sanabel/release) unless --no-drive.
     python scripts/figures.py && python scripts/build_docs.py && python scripts/build_release.py
 """
 import shutil
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -55,6 +56,9 @@ def main():
         shutil.rmtree(OUT)
     web = OUT / "website"
     shutil.copytree(SITE, web, ignore=shutil.ignore_patterns("*.md", ".DS_Store", "model", "samples"))
+    # a broken script blanks a whole page: refuse to build
+    for script in (SITE / "assets/js").glob("*.js"):
+        subprocess.run(["node", "--check", str(script)], check=True)
     # everything the site offers as a download
     data = Path("G:/My Drive/Sanabel/data")
     for src, name in ((SITE / "model/model.onnx", "Sanabel_Model.onnx"), (data / "work/ledger.csv.gz", "Sanabel_Audit_Ledger.csv.gz"),
