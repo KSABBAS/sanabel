@@ -54,7 +54,7 @@ REPORT = {
 <li><b>Built a leakage-controlled benchmark.</b> Nine classes, 11,039 images. Training, validation and test splits are made by duplicate cluster, so no copy crosses a split. One source that shares almost nothing with the others (S10) is kept as an external test.</li>
 <li><b>Trained and compared 29 models</b> on Kaggle GPUs: convolutional and transformer models from 2.5 M to 304 M parameters, frozen-feature probes, knowledge distillation from a large expert into small students, training with phone-camera degradations, and a cascade that sends only uncertain photos to the expert. We also measured the inflation directly by training the same model on a naive random split.</li>
 <li><b>Extended the audit to 18 sources and held out four countries.</b> Nine more public sources (82,973 files in total). Sources from Turkey, Bangladesh, Russia and the UK were held out before any result, following a pre-registered protocol, and the same recipes were retrained on the larger data.</li>
-<li><b>Turned the result into a product.</b> The best small model runs in the browser and in an Android app, offline, with a photo-quality check, calibrated confidence and a "not sure" threshold.</li>
+<li><b>Turned the result into a product.</b> The best small model runs in an Android app, offline, with a photo-quality check, calibrated confidence and a "not sure" threshold.</li>
 </ol>
 <p>The pipeline is fully scripted: a Google Colab notebook on CPU acts as the controller, Kaggle provides two T4 GPUs for training, and Google Drive stores data and results. Every job is resumable and logged, and every number in this report traces to a result file. Re-evaluating 13 models from their saved weights reproduced their scores exactly.</p>"""},
             {"h": "Finding 1: reported accuracy was inflated by duplicates", "html": """
@@ -94,7 +94,7 @@ REPORT = {
 <p>Images the model never saw in training, drawn at random with a fixed seed and no hand-picking, shown with what the phone model said, right or wrong. Only images whose licence allows redistribution are used.</p>
 {gallery}"""},
             {"h": "The product: Sanabel", "html": """
-<p>An Android app and an in-browser demo that run the small model on the device. No server, no upload, no internet after installation.</p>
+<p>An Android app that runs the small model on the device. No server, no upload, no internet after installation.</p>
 {shots}
 <table>
 <tr><th>Model</th><td>EfficientNet-B0 distilled from DINOv2-L (trained on the expanded data); 4.0 M parameters; 16 MB ONNX</td></tr>
@@ -132,7 +132,6 @@ REPORT = {
 <tr><th>Research paper</th><td>Sanabel_Paper.pdf: full method, results and reproducibility appendix</td></tr>
 <tr><th>Results website</th><td>index.html (story) and results.html (all tables and figures), Arabic and English</td></tr>
 <tr><th>Android app</th><td>sanabel.apk, offline</td></tr>
-<tr><th>Browser demo</th><td>demo.html, the same model running in the browser</td></tr>
 <tr><th>Code</th><td>audit, packaging, training kernel, analysis, app and build scripts, with a log entry for every run</td></tr>
 <tr><th>Data</th><td>audit ledger, benchmark index and redistributable images (planned release with a DOI)</td></tr>
 </table>"""},
@@ -166,7 +165,7 @@ REPORT = {
 <li><b>بنينا معيار تقييم يمنع التسريب.</b> تسع فئات، و11,039 صورة. التقسيم إلى تدريب وتحقق واختبار يتم حسب مجموعات التكرار، فلا تعبر أي نسخة بين الأقسام. واحتفظنا بمصدر لا يشارك الآخرين تقريبًا (S10) كاختبار خارجي.</li>
 <li><b>درّبنا وقارنّا 29 نموذجًا</b> على معالجات Kaggle: نماذج التفافية وTransformer من 2.5 إلى 304 ملايين معامل، واختبارات بالميزات المجمدة، والتقطير المعرفي من نموذج خبير كبير إلى نماذج صغيرة، والتدريب مع تشويهات تحاكي كاميرا الهاتف، ونظام متتالٍ يرسل الصور غير المؤكدة فقط إلى الخبير. وقِسنا التضخيم مباشرة بتدريب النموذج نفسه على تقسيم عشوائي.</li>
 <li><b>وسّعنا التدقيق إلى 18 مصدرًا وحجزنا أربع دول.</b> تسعة مصادر إضافية (82,973 ملفًا إجمالًا). حجزنا مصادر من تركيا وبنجلاديش وروسيا وبريطانيا قبل رؤية أي نتيجة، وفق بروتوكول مسجل مسبقًا، ثم أعدنا تدريب الوصفات نفسها على البيانات الأكبر.</li>
-<li><b>حوّلنا النتيجة إلى منتج.</b> أفضل نموذج صغير يعمل في المتصفح وفي تطبيق أندرويد دون إنترنت، مع فحص لجودة الصورة، وثقة معايرة، وحد «غير متأكد».</li>
+<li><b>حوّلنا النتيجة إلى منتج.</b> أفضل نموذج صغير يعمل في تطبيق أندرويد دون إنترنت، مع فحص لجودة الصورة، وثقة معايرة، وحد «غير متأكد».</li>
 </ol>
 <p>خط العمل مؤتمت بالكامل: دفتر Google Colab على المعالج المركزي يتحكم في سير العمل، وKaggle يوفر معالجين رسوميين T4 للتدريب، وGoogle Drive يخزن البيانات والنتائج. كل مهمة قابلة للاستئناف ومسجلة، وكل رقم في هذا التقرير يعود إلى ملف نتائج. وعندما أعدنا تقييم 13 نموذجًا من أوزانها المحفوظة، جاءت النتائج مطابقة تمامًا.</p>"""},
             {"h": "الاكتشاف الأول: الدقة المعلنة متضخمة بسبب التكرار", "html": """
@@ -206,7 +205,7 @@ REPORT = {
 <p>صور لم يرها النموذج أثناء التدريب، اختيرت عشوائيًا ببذرة ثابتة ودون انتقاء يدوي، ومعها ما قاله نموذج الهاتف، صوابًا كان أو خطأ. استخدمنا فقط صورًا يسمح ترخيصها بإعادة النشر.</p>
 {gallery}"""},
             {"h": "المنتج: سنابل", "html": """
-<p>تطبيق أندرويد وعرض تجريبي في المتصفح يشغّلان النموذج الصغير على الجهاز نفسه. لا خادم، ولا رفع للصور، ولا حاجة للإنترنت بعد التثبيت.</p>
+<p>تطبيق أندرويد يشغّل النموذج الصغير على الجهاز نفسه. لا خادم، ولا رفع للصور، ولا حاجة للإنترنت بعد التثبيت.</p>
 {shots}
 <table>
 <tr><th>النموذج</th><td>EfficientNet-B0 مُقطَّر من DINOv2-L (مدرَّب على البيانات الموسعة)؛ 4.0 ملايين معامل؛ 16 ميجابايت بصيغة ONNX</td></tr>
@@ -244,7 +243,6 @@ REPORT = {
 <tr><th>الورقة البحثية</th><td>Sanabel_Paper.pdf: المنهجية الكاملة والنتائج وملحق إعادة الإنتاج</td></tr>
 <tr><th>موقع النتائج</th><td>index.html (القصة) وresults.html (كل الجداول والرسوم)، بالعربية والإنجليزية</td></tr>
 <tr><th>تطبيق أندرويد</th><td>sanabel.apk، يعمل دون إنترنت</td></tr>
-<tr><th>عرض في المتصفح</th><td>demo.html، النموذج نفسه يعمل داخل المتصفح</td></tr>
 <tr><th>الكود</th><td>التدقيق والتجهيز ونواة التدريب والتحليل والتطبيق وسكربتات البناء، مع سجل لكل تشغيل</td></tr>
 <tr><th>البيانات</th><td>سجل التدقيق وفهرس المعيار والصور المسموح بإعادة نشرها (إصدار مخطط له مع DOI)</td></tr>
 </table>"""},

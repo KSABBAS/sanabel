@@ -5,7 +5,6 @@ An audit of 18 public datasets, a leakage-controlled benchmark, and a 16 MB mode
 
 **[Website](https://ksabbas.github.io/sanabel/)** ·
 **[Paper (PDF)](https://ksabbas.github.io/sanabel/downloads/Sanabel_Paper.pdf)** ·
-**[Try it in the browser](https://ksabbas.github.io/sanabel/demo.html)** ·
 **[Android app (APK)](https://ksabbas.github.io/sanabel/downloads/sanabel.apk)** ·
 **[Reproduce the audit](https://www.kaggle.com/code/ksabbas/sanabel-wheat-disease-duplicate-audit)**
 

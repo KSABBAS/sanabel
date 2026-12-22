@@ -33,7 +33,7 @@ We then extended the audit to nine more public sources (18 in total, 82,973 file
 - The expert trained on the expanded data improves by 6.7 points on Turkey and 7.6 on Bangladesh (p < 10⁻⁵), with no change on the original tests. The small student improves only when its *teacher* is trained on the expanded data.
 - Every model detects moderate and severe yellow rust almost perfectly, but misses most mild, early infections (26–61% recall for the expert). We report this as the main open limitation.
 
-We release the audit ledger, the benchmark index, the code, the distilled model, and an offline in-browser demo.
+We release the audit ledger, the benchmark index, the code, the distilled model, and an Android app that runs it offline.
 
 ---
 
@@ -60,7 +60,7 @@ To our knowledge, no comparable audit exists for wheat.
 2. A sensitivity analysis and visual validation of the near-duplicate detector, with the conservative figure reported as primary.
 3. A leakage-controlled benchmark whose external test comes from an independent source.
 4. A controlled comparison from 2.5 M to 304 M parameters, plus direct measurements of inflation and two shortcut probes (§7.1–7.4).
-5. A distilled, calibrated small model with a cascade to the expert, exported to ONNX and running offline in the browser and in an Android app (§7.9–7.10).
+5. A distilled, calibrated small model with a cascade to the expert, exported to ONNX and running offline in an Android app (§7.9–7.10).
 
 ---
 
@@ -471,7 +471,7 @@ After batch 2, a 4 M-parameter, 16 MB student is within about 3 points of the sa
 - Severity estimation and economic estimates are proof-of-concept.
 - ext2 is dominated by yellow rust from one Turkish collection; the Bangladesh set covers only blast and healthy leaves, and the Russian residue is too small to interpret.
 - Transitive dHash clustering produced one cluster of 1,254 images; it affects the containment estimate for S14 slightly, but not the exact-copy figures.
-- Mild infections (severity R and MR) are mostly missed; the demo states this limit.
+- Mild infections (severity R and MR) are mostly missed; the app states this limit.
 - False alarms in a new setting: on healthy leaves from Bangladesh, the released student (E28) predicts a disease for 76 of 245 images (31%), 46 of them as blast and 33 with confidence above 0.9. Calibration on the internal data does not transfer to a new country.
 - Some public images carry burned-in text from earlier models (for example a predicted label printed on the photo), a further data-quality problem that a duplicate audit does not catch.
 

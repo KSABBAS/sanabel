@@ -33,7 +33,6 @@ README = """سنابل · Sanabel
 - Sanabel_Audit_Notebook.ipynb : دفتر Kaggle يعيد حساب أرقام التدقيق من البيانات العامة الأصلية. ارفعه على Kaggle وأضف المصادر التسعة المذكورة فيه ثم Run All.
 - Sanabel_Website.zip : الموقع كاملًا. فك الضغط وافتح index.html.
   * الصفحة الرئيسية وصفحة النتائج تعملان مباشرة من الملفات.
-  * العرض التجريبي في المتصفح (demo.html) يحتاج أن يكون الموقع على خادم (أي استضافة مواقع ثابتة).
 - للنشر على الإنترنت: ارفع محتوى مجلد website كما هو إلى Netlify أو Cloudflare Pages أو GitHub Pages.
 
 [English]
@@ -44,7 +43,6 @@ README = """سنابل · Sanabel
 - sanabel.apk : Android app. Open it on the phone and allow installation from this source. Works offline.
 - Sanabel_Website.zip : the whole website. Unzip and open index.html.
   * The home page and the results page work directly from the files.
-  * The in-browser demo (demo.html) needs the site to be served (any static hosting).
 - To publish online: upload the contents of the website folder as-is to Netlify, Cloudflare Pages or GitHub Pages.
 """
 
@@ -56,8 +54,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     web = OUT / "website"
-    shutil.copytree(SITE, web, ignore=shutil.ignore_patterns("*.md", ".DS_Store"))
-    missing = [p for p in ("model/model.onnx", "downloads/Sanabel_Paper.pdf") if not (web / p).exists()]
+    shutil.copytree(SITE, web, ignore=shutil.ignore_patterns("*.md", ".DS_Store", "model", "samples"))
+    missing = [p for p in ("index.html", "downloads/Sanabel_Paper.pdf") if not (web / p).exists()]
     if missing:
         sys.exit(f"missing in site/: {missing}")
     for name in DOCS:

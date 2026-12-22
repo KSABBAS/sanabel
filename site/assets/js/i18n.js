@@ -4,7 +4,7 @@ window.SANABEL_I18N = {
 ar: {
   brand: "سنابل",
   nav_problem: "المشكلة", nav_audit: "التدقيق", nav_benchmark: "الـ Benchmark", nav_results: "النتايج",
-  nav_limits: "الحدود", nav_refs: "المراجع", nav_demo: "جرّب الموديل",
+  nav_limits: "الحدود", nav_refs: "المراجع"
   kicker: "مشروع تخرج · علوم الحاسب والذكاء الاصطناعي · 2026",
   title: "قد إيه من دقة تشخيص أمراض القمح حقيقي؟",
   subtitle: "دققنا 9 داتاسِتس عامة لأمراض أوراق القمح ({total} صورة). وبنينا منها benchmark نضيف من غير تسريب، ودرّبنا عليه موديلات من 4 مليون لـ 300 مليون معامل، عشان نجاوب: الموديل الصغير اللي بيشتغل على الموبايل من غير إنترنت يكفي؟",
@@ -59,7 +59,7 @@ ar: {
 en: {
   brand: "Sanabel",
   nav_problem: "Problem", nav_audit: "Audit", nav_benchmark: "Benchmark", nav_results: "Results",
-  nav_limits: "Limitations", nav_refs: "References", nav_demo: "Try the model",
+  nav_limits: "Limitations", nav_refs: "References"
   kicker: "Graduation project · Computer Science & AI · 2026",
   title: "How much of wheat-disease recognition accuracy is real?",
   subtitle: "We audited 9 public wheat leaf-disease datasets ({total} images), built a leakage-free benchmark from them, and trained models from 4 M to 300 M parameters on it, to answer one question: is a small model that runs offline on a phone enough?",
