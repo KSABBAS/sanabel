@@ -1,0 +1,8 @@
+assets/golden/*.png
+assets/model/*.onnx
+build/
+.dart_tool/
+android/
+screenshots/
+.flutter-plugins*
+pubspec.lock

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanabel · سنابل</title>
+<meta name="description" content="An audit of 18 public wheat disease datasets, a leakage-controlled benchmark, and an offline phone model.">
+<meta property="og:title" content="Sanabel: how much of wheat disease recognition is real?">
+<meta property="og:description" content="Trained the usual way, a wheat disease model scores 0.94. On photos from a source it has never seen, it scores 0.73.">
+<link rel="icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-row">
+    <a class="logo" href="index.html"><img src="assets/icon-256.png" alt="" width="28" height="28"><span data-k="brand"></span></a>
+    <nav>
+      <a href="#finding" data-k="nav_finding"></a>
+      <a href="#examples" data-k="nav_examples"></a>
+      <a href="#app" data-k="nav_app"></a>
+      <a href="#outputs" data-k="nav_outputs"></a>
+      <a href="results.html" data-k="nav_results"></a>
+    </nav>
+    <button id="lang" type="button" class="lang"></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker" data-k="kicker"></p>
+    <h1 data-k="h1"></h1>
+    <p class="lead" data-k="lead"></p>
+  <p class="team"></p>
+    <div class="actions">
+      <a class="btn primary" href="downloads/Sanabel_Paper.pdf" data-k="b_paper"></a>
+      <a class="btn" href="demo.html" data-k="b_demo"></a>
+      <a class="btn" href="#app" data-k="b_app"></a>
+      <a class="btn" data-k="b_report" data-report></a>
+    </div>
+  </div>
+  <div class="wrap stats" id="stats"></div>
+</section>
+
+<section class="wrap sec" id="finding">
+  <p class="num">01</p>
+  <h2 data-k="s1_h"></h2>
+  <div class="cols">
+    <div class="prose" data-kh="s1_p"></div>
+    <figure class="fig"><div data-fig="inflation"></div><figcaption data-k="s1_cap"></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="copies">
+  <p class="num">02</p>
+  <h2 data-k="s2_h"></h2>
+  <div class="cols">
+    <div class="prose" data-kh="s2_p"></div>
+    <figure class="fig"><div data-fig="overlap"></div><figcaption data-k="s2_cap"></figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="prose" data-kh="s2b_p"></div>
+    <figure class="fig"><div data-fig="containment"></div><figcaption data-k="s2b_cap"></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="holds">
+  <p class="num">03</p>
+  <h2 data-k="s3_h"></h2>
+  <div class="cols">
+    <div class="prose" data-kh="s3_p"></div>
+    <figure class="fig"><div data-fig="size"></div><figcaption data-k="s3_cap"></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="countries">
+  <p class="num">04</p>
+  <h2 data-k="s4_h"></h2>
+  <div class="cols">
+    <div class="prose" data-kh="s4_p"></div>
+    <figure class="fig"><div data-fig="expansion"></div><figcaption data-k="s4_cap"></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="rust">
+  <p class="num">05</p>
+  <h2 data-k="s5_h"></h2>
+  <div class="cols">
+    <div class="prose" data-kh="s5_p"></div>
+    <figure class="fig"><div data-fig="severity"></div><figcaption data-k="s5_cap"></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="examples">
+  <p class="num">06</p>
+  <h2 data-k="g_h"></h2>
+  <div class="prose narrow" data-kh="g_p"></div>
+  <div class="gtools"><button type="button" id="gfilter" class="btn"></button><span class="small muted" id="gacc"></span></div>
+  <h3 data-k="g_int"></h3>
+  <p class="gswipe" data-k="g_swipe"></p>
+  <div class="gallery" id="g-internal"></div>
+  <h3 data-k="g_bd"></h3>
+  <p class="gswipe" data-k="g_swipe"></p>
+  <div class="gallery" id="g-bangladesh"></div>
+  <p class="small muted" data-k="g_credit"></p>
+</section>
+
+<section class="band" id="app">
+  <div class="wrap sec">
+    <p class="num">07</p>
+    <h2 data-k="s6_h"></h2>
+    <div class="app-grid">
+      <div>
+        <div class="prose" data-kh="s6_p"></div>
+        <ul class="specs" id="specs"></ul>
+        <div class="actions">
+          <a class="btn primary" href="downloads/sanabel.apk" id="apk" data-k="b_apk"></a>
+          <a class="btn" href="demo.html" data-k="b_demo"></a>
+        </div>
+        <p class="small" data-k="apk_note"></p>
+      </div>
+      <div class="phones" id="phones"></div>
+    </div>
+    <h3 data-k="cls_h"></h3>
+    <div class="classes" id="classes"></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="outputs">
+  <p class="num">08</p>
+  <h2 data-k="s7_h"></h2>
+  <div class="two">
+    <div class="card"><h3 data-k="s7a_h"></h3><div class="prose" data-kh="s7a_p"></div></div>
+    <div class="card"><h3 data-k="s7b_h"></h3><div class="prose" data-kh="s7b_p"></div></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="limits">
+  <p class="num">09</p>
+  <h2 data-k="s8_h"></h2>
+  <div class="prose narrow" data-kh="s8_p"></div>
+</section>
+
+<section class="wrap sec" id="files">
+  <p class="num">10</p>
+  <h2 data-k="s9_h"></h2>
+  <div class="files" id="filelist"></div>
+  <pre class="cite" id="cite"></pre>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p class="team"></p>
+  <p data-k="foot"></p>
+</footer>
+
+<script src="assets/js/figs.js"></script>
+<script src="assets/js/gallery.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+# Builds the Android app and checks on-device outputs against Python onnxruntime on an emulator.
+name: android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space (the emulator needs room)
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost \
+                      /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL /usr/local/share/powershell || true
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Model for the app (the released ONNX file in this repository)
+        run: cp site/model/model.onnx app/assets/model/model.onnx
+
+      - name: Golden outputs (Python onnxruntime)
+        run: |
+          pip install -q onnxruntime pillow numpy
+          python app/tool/make_golden.py app
+
+      - name: Generate Android project
+        working-directory: app
+        run: |
+          flutter --version
+          flutter create . --platforms=android --org com.sanabel --project-name sanabel
+          rm -f test/widget_test.dart
+          sed -i 's/android:label="sanabel"/android:label="سنابل"/' android/app/src/main/AndroidManifest.xml
+          cp tool/compile_sdk.gradle android/compile_sdk.gradle
+          if [ -f android/build.gradle.kts ]; then
+            { echo 'apply(from = "compile_sdk.gradle")'; cat android/build.gradle.kts; } > /tmp/b && mv /tmp/b android/build.gradle.kts
+          else
+            { echo "apply from: 'compile_sdk.gradle'"; cat android/build.gradle; } > /tmp/b && mv /tmp/b android/build.gradle
+          fi
+          head -5 android/build.gradle*
+          flutter pub get
+          dart run flutter_launcher_icons
+
+      - name: Analyze
+        working-directory: app
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build release APKs
+        working-directory: app
+        run: |
+          flutter build apk --release --split-per-abi
+          flutter build apk --release
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../dist/sanabel-arm64-v8a.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk ../dist/sanabel-armeabi-v7a.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/sanabel-universal.apk
+          ls -la ../dist
+          # the release build's intermediates are large and not needed for the debug-mode emulator test
+          rm -rf build/app/intermediates build/app/tmp build/*/intermediates ~/.gradle/caches/transforms-* || true
+          df -h /
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sanabel-apk
+          path: dist/*.apk
+          retention-days: 30
+
+      - name: x86_64 ONNX Runtime for the emulator only (the plugin ships arm builds; release APKs above are unchanged)
+        working-directory: app
+        run: |
+          curl -sSfL -o /tmp/ort.aar https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.15.1/onnxruntime-android-1.15.1.aar
+          mkdir -p android/app/src/main/jniLibs/x86_64
+          unzip -p /tmp/ort.aar jni/x86_64/libonnxruntime.so > android/app/src/main/jniLibs/x86_64/libonnxruntime.so
+          ls -la android/app/src/main/jniLibs/x86_64
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Integration test on emulator (golden + screenshots)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          working-directory: app
+          script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sanabel-test-report
+          path: |
+            app/screenshots/
+            app/build/integration_response_data.json
+            app/assets/golden/expected.json
+          retention-days: 30

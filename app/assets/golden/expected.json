@@ -1,0 +1,165 @@
+{
+ "model": "E28",
+ "items": [
+  {
+   "asset": "assets/samples/healthy.jpg",
+   "top": "healthy",
+   "conf": 0.9339528679847717,
+   "probs": {
+    "blast": 0.006365064065903425,
+    "fusarium_head_blight": 0.0015196310123428702,
+    "healthy": 0.9339528679847717,
+    "leaf_rust": 0.0040932875126600266,
+    "powdery_mildew": 0.0017079642275348306,
+    "septoria": 0.0035076411440968513,
+    "stem_rust": 0.007173314690589905,
+    "tan_spot": 0.019356129691004753,
+    "yellow_rust": 0.022324053570628166
+   }
+  },
+  {
+   "asset": "assets/samples/powdery_mildew.jpg",
+   "top": "powdery_mildew",
+   "conf": 0.9693053364753723,
+   "probs": {
+    "blast": 0.006527846213430166,
+    "fusarium_head_blight": 0.001952550606802106,
+    "healthy": 0.0009583931532688439,
+    "leaf_rust": 0.0033949061762541533,
+    "powdery_mildew": 0.9693053364753723,
+    "septoria": 0.005187330301851034,
+    "stem_rust": 0.005761589854955673,
+    "tan_spot": 0.004956403281539679,
+    "yellow_rust": 0.001955632818862796
+   }
+  },
+  {
+   "asset": "assets/samples/septoria.jpg",
+   "top": "septoria",
+   "conf": 0.9805161952972412,
+   "probs": {
+    "blast": 0.0028805683832615614,
+    "fusarium_head_blight": 0.0005585496546700597,
+    "healthy": 0.0013304600724950433,
+    "leaf_rust": 0.002617479767650366,
+    "powdery_mildew": 0.0009647646220400929,
+    "septoria": 0.9805161952972412,
+    "stem_rust": 0.0065725697204470634,
+    "tan_spot": 0.003411620855331421,
+    "yellow_rust": 0.0011477790540084243
+   }
+  },
+  {
+   "asset": "assets/samples/stem_rust.jpg",
+   "top": "stem_rust",
+   "conf": 0.9709096550941467,
+   "probs": {
+    "blast": 0.0030589185189455748,
+    "fusarium_head_blight": 0.0008183756726793945,
+    "healthy": 0.0010969380382448435,
+    "leaf_rust": 0.001139892265200615,
+    "powdery_mildew": 0.0010904119117185473,
+    "septoria": 0.0008063148125074804,
+    "stem_rust": 0.9709096550941467,
+    "tan_spot": 0.020120343193411827,
+    "yellow_rust": 0.0009590121917426586
+   }
+  },
+  {
+   "asset": "assets/samples/yellow_rust.jpg",
+   "top": "yellow_rust",
+   "conf": 0.9837703704833984,
+   "probs": {
+    "blast": 0.0031809459906071424,
+    "fusarium_head_blight": 0.0007969002472236753,
+    "healthy": 0.0006102723418734968,
+    "leaf_rust": 0.0010754723334684968,
+    "powdery_mildew": 0.001174510340206325,
+    "septoria": 0.002690726425498724,
+    "stem_rust": 0.00334812025539577,
+    "tan_spot": 0.0033527181949466467,
+    "yellow_rust": 0.9837703704833984
+   }
+  },
+  {
+   "asset": "assets/golden/synthetic_0_224x224.png",
+   "top": "healthy",
+   "conf": 0.9265146255493164,
+   "probs": {
+    "blast": 0.005416535772383213,
+    "fusarium_head_blight": 0.0009916063863784075,
+    "healthy": 0.9265146255493164,
+    "leaf_rust": 0.04245464503765106,
+    "powdery_mildew": 0.0018078307621181011,
+    "septoria": 0.010621887631714344,
+    "stem_rust": 0.0037233729381114244,
+    "tan_spot": 0.006356631871312857,
+    "yellow_rust": 0.0021128153894096613
+   }
+  },
+  {
+   "asset": "assets/golden/synthetic_1_640x480.png",
+   "top": "healthy",
+   "conf": 0.9400482773780823,
+   "probs": {
+    "blast": 0.004741808399558067,
+    "fusarium_head_blight": 0.0014944544527679682,
+    "healthy": 0.9400482773780823,
+    "leaf_rust": 0.030150260776281357,
+    "powdery_mildew": 0.0017989304615184665,
+    "septoria": 0.008197087794542313,
+    "stem_rust": 0.004145551472902298,
+    "tan_spot": 0.005884598474949598,
+    "yellow_rust": 0.003539011813700199
+   }
+  },
+  {
+   "asset": "assets/golden/synthetic_2_1200x900.png",
+   "top": "healthy",
+   "conf": 0.908753514289856,
+   "probs": {
+    "blast": 0.006090632174164057,
+    "fusarium_head_blight": 0.0019252580823376775,
+    "healthy": 0.908753514289856,
+    "leaf_rust": 0.04722033813595772,
+    "powdery_mildew": 0.002623867243528366,
+    "septoria": 0.011757412925362587,
+    "stem_rust": 0.005758868996053934,
+    "tan_spot": 0.007572598289698362,
+    "yellow_rust": 0.008297542110085487
+   }
+  },
+  {
+   "asset": "assets/golden/synthetic_3_300x520.png",
+   "top": "leaf_rust",
+   "conf": 0.5996295213699341,
+   "probs": {
+    "blast": 0.009405741468071938,
+    "fusarium_head_blight": 0.003337860805913806,
+    "healthy": 0.33856767416000366,
+    "leaf_rust": 0.5996295213699341,
+    "powdery_mildew": 0.014030360616743565,
+    "septoria": 0.015299047343432903,
+    "stem_rust": 0.006315779406577349,
+    "tan_spot": 0.009488941170275211,
+    "yellow_rust": 0.003925077151507139
+   }
+  },
+  {
+   "asset": "assets/golden/synthetic_4_150x120.png",
+   "top": "healthy",
+   "conf": 0.9418331384658813,
+   "probs": {
+    "blast": 0.008358797058463097,
+    "fusarium_head_blight": 0.000997798633761704,
+    "healthy": 0.9418331384658813,
+    "leaf_rust": 0.027810588479042053,
+    "powdery_mildew": 0.0015209629200398922,
+    "septoria": 0.008615720085799694,
+    "stem_rust": 0.0034523128997534513,
+    "tan_spot": 0.005235707387328148,
+    "yellow_rust": 0.002174975350499153
+   }
+  }
+ ]
+}

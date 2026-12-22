@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+release/
+share/
+app/build/
+app/.dart_tool/
+app/android/
+app/screenshots/
+app/assets/model/model.onnx
+site/downloads/*.apk

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سنابل · Sanabel</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html" style="text-decoration:none"><span data-i18n="brand">سنابل</span></a>
+    <nav class="nav">
+      <a href="#problem" data-i18n="nav_problem">المشكلة</a>
+      <a href="#audit" data-i18n="nav_audit">التدقيق</a>
+      <a href="#benchmark" data-i18n="nav_benchmark">الـ Benchmark</a>
+      <a href="#results" data-i18n="nav_results">النتايج</a>
+      <a href="#limits" data-i18n="nav_limits">الحدود</a>
+      <a href="#refs" data-i18n="nav_refs">المراجع</a>
+      <a href="demo.html" class="nav-demo" data-i18n="nav_demo">جرّب الموديل</a>
+    </nav>
+    <button id="lang" class="lang" type="button" aria-label="Switch language">English</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker" data-i18n="kicker">مشروع تخرج · علوم حاسب وذكاء اصطناعي · 2026</p>
+    <h1 data-i18n="title">قد إيه من "دقة" تشخيص أمراض القمح حقيقي؟</h1>
+    <p class="lead" data-i18n="subtitle"></p>
+    <div class="tiles" id="hero-tiles"></div>
+    <p class="note" data-i18n="hero_note"></p>
+  </div>
+</section>
+
+<section id="abstract" class="wrap block">
+  <h2 data-i18n="abs_h">الملخص</h2>
+  <div class="prose" data-i18n-html="abs_p"></div>
+</section>
+
+<section id="problem" class="wrap block">
+  <h2 data-i18n="prob_h">المشكلة</h2>
+  <div class="prose" data-i18n-html="prob_p"></div>
+  <div class="tiles small" id="econ-tiles"></div>
+  <p class="note" data-i18n="prob_note"></p>
+</section>
+
+<section id="audit" class="wrap block">
+  <h2 data-i18n="audit_h">تدقيق 9 مصادر عامة</h2>
+  <div class="prose" data-i18n-html="audit_p"></div>
+
+  <figure class="card" id="fig-flow"></figure>
+  <figure class="card" id="fig-cross"></figure>
+  <figure class="card" id="fig-published"></figure>
+  <figure class="card" id="fig-overlap"></figure>
+
+  <h3 data-i18n="sources_h">المصادر والرخص</h3>
+  <div class="prose" data-i18n-html="sources_p"></div>
+  <div class="table-wrap"><table id="tbl-sources" class="tbl"></table></div>
+
+  <h3 data-i18n="robust_h">هل الأرقام دي متينة؟ التحقق والحساسية</h3>
+  <div class="prose" data-i18n-html="robust_p"></div>
+  <div class="table-wrap"><table id="tbl-sens" class="tbl"></table></div>
+</section>
+
+<section id="benchmark" class="wrap block">
+  <h2 data-i18n="bench_h">الـ Benchmark النضيف</h2>
+  <div class="prose" data-i18n-html="bench_p"></div>
+  <div class="table-wrap"><table id="tbl-bench" class="tbl"></table></div>
+</section>
+
+<section id="results" class="wrap block">
+  <h2 data-i18n="res_h">نتايج الموديلات</h2>
+  <div class="prose" data-i18n-html="res_p"></div>
+  <div id="results-body"></div>
+</section>
+
+<section id="limits" class="wrap block">
+  <h2 data-i18n="lim_h">الحدود (بأمانة)</h2>
+  <div class="prose" data-i18n-html="lim_p"></div>
+</section>
+
+<section id="refs" class="wrap block">
+  <h2 data-i18n="refs_h">المراجع</h2>
+  <ol class="refs" id="refs-list"></ol>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p data-i18n="foot"></p>
+  <p class="muted"><span data-i18n="built">اتبنى من بيانات</span> <span id="built"></span></p>
+</footer>
+
+<div id="tip" class="tip" role="status" aria-live="polite"></div>
+<script src="data/results.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

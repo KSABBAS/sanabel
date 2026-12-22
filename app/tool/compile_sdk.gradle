@@ -1,0 +1,15 @@
+// Older plugins (onnxruntime 1.4.x) compile against android-33; current AndroidX needs 34+.
+// Raise compileSdk for every Android library subproject. compileSdk only changes the APIs visible at
+// build time, not minSdk/targetSdk, so device support is unchanged.
+subprojects { p ->
+    p.afterEvaluate {
+        if (p.plugins.hasPlugin("com.android.library")) {
+            p.android { compileSdkVersion 36 }
+        }
+    }
+}
+
+// lintVital crashes inside third-party plugins on some JDK/AGP combinations; it checks library code we do not own.
+allprojects { p ->
+    p.tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
