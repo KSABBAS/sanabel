@@ -126,7 +126,6 @@ REPORT = {
 <li><b>Early infection.</b> Mild yellow rust is mostly missed. More field images with severity labels are the clearest route to improve it.</li>
 <li><b>Coverage.</b> Septoria, tan spot and Fusarium head blight come from a single source each and have no external test. Loose smut is excluded: only 227 unique images remain after removing duplicates.</li>
 <li><b>Licences.</b> Part of the training data is GPL-3.0, so the code and the released model weights are offered under GPL-3.0.</li>
-<li><b>Data request.</b> We have prepared a request to the John Innes Centre for their full field collection, which would give a genuinely independent test set.</li>
 </ul>"""},
             {"h": "Deliverables", "html": """
 <table>
@@ -239,7 +238,6 @@ REPORT = {
 <li><b>الإصابة المبكرة.</b> أغلب الصدأ الأصفر الخفيف يفوت النموذج. والطريق الأوضح لتحسينه هو مزيد من صور الحقل المصنفة حسب الشدة.</li>
 <li><b>التغطية.</b> السبتوريا والتبقع الأسمر ولفحة السنابل الفيوزارية يأتي كل منها من مصدر واحد، ولا يوجد لها اختبار خارجي. والتفحم السائب مستبعد: بقيت منه 227 صورة فريدة فقط بعد إزالة التكرار.</li>
 <li><b>التراخيص.</b> جزء من بيانات التدريب بترخيص GPL-3.0، ولذلك ننشر الكود وأوزان النموذج بالترخيص نفسه.</li>
-<li><b>طلب بيانات.</b> أعددنا طلبًا لمركز John Innes للحصول على مجموعتهم الحقلية الكاملة، وهي ستوفر اختبارًا مستقلًا فعلًا.</li>
 </ul>"""},
             {"h": "المخرجات", "html": """
 <table>

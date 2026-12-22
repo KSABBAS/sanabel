@@ -68,7 +68,7 @@ NEW_SOURCES_V2 = [
     {"id": "S15", "kind": "dataset", "ref": "shamimkabirkazim/wheat-leaf-disease-dataset", "role": "candidate",
      "licence": "other"},
     {"id": "S16", "kind": "url", "role": "provenance_check", "licence": "CC BY 4.0",
-     "ref": "zenodo:7573133", "note": "John Innes Centre 999-image subset (Long et al. 2023); full 19k on request",
+     "ref": "zenodo:7573133", "note": "John Innes Centre 999-image subset (Long et al. 2023)",
      "stem_strip_digits": True, "label_map": {"BrownRust": "leaf_rust", "YellowRust": "yellow_rust",
                                               "Mildew": "powdery_mildew", "Septoria": "septoria", "Healthy": "healthy"},
      "url": "https://zenodo.org/api/records/7573133/files/Long%202023%20Plant%20Path%20999%20photos.zip/content"},

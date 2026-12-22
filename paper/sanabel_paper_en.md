@@ -68,7 +68,7 @@ To our knowledge, no comparable audit exists for wheat.
 
 **Dataset bias and leakage in plant-disease recognition.** PlantVillage's capture conditions allow background-only classifiers to succeed [7]. Duplicate-aware audits have been published for bananas [10], grapes [9] and a 120-class plant-health collection [8]. Cross-dataset evaluation consistently exposes large generalisation gaps [11]. We extend this line to wheat, across nine sources, and add an analysis of the published splits and of licences.
 
-**Wheat disease datasets.** Most public wheat sets are folder-labelled collections on Kaggle. A few are documented field collections: WFD2020 (Russia) [19], YELLOW-RUST-19 (Turkey, with severity levels) [20], and the John Innes Centre set of 19,160 field images from the UK and Ireland [18]. The JIC set reports 97% accuracy on a 60/20/20 split of the same collection; only a 999-image subset, drawn from its test split, is public, and the full set is available on request [18]. WSDD11 [17], released while this work was in progress, independently confirms the duplication problem: merging seven public sources gave 40,844 original images, 18,649 duplicates were removed, and 6,575 images in 11 classes were kept. Its benchmark uses an approximately 50:50 group-aware split with no validation set and no external source, and its authors state that "each hyper-parameter is selected by test accuracy", which they note "may yield slightly optimistic estimates" [17]; the best reported result is 85.35% accuracy (macro-F1 84.51). Our work differs in three ways: we keep a separate validation set, we test on sources never used for training, and we publish per-source containment numbers.
+**Wheat disease datasets.** Most public wheat sets are folder-labelled collections on Kaggle. A few are documented field collections: WFD2020 (Russia) [19], YELLOW-RUST-19 (Turkey, with severity levels) [20], and the John Innes Centre set of 19,160 field images from the UK and Ireland [18]. The JIC set reports 97% accuracy on a 60/20/20 split of the same collection; only a 999-image subset, drawn from its test split, is public [18]. WSDD11 [17], released while this work was in progress, independently confirms the duplication problem: merging seven public sources gave 40,844 original images, 18,649 duplicates were removed, and 6,575 images in 11 classes were kept. Its benchmark uses an approximately 50:50 group-aware split with no validation set and no external source, and its authors state that "each hyper-parameter is selected by test accuracy", which they note "may yield slightly optimistic estimates" [17]; the best reported result is 85.35% accuracy (macro-F1 84.51). Our work differs in three ways: we keep a separate validation set, we test on sources never used for training, and we publish per-source containment numbers.
 
 **Foundation models for agriculture.** Self-supervised vision transformers such as DINOv2 [12] provide strong frozen features. Mobile architectures such as MobileNetV4 [13] target on-device inference. Knowledge distillation [14] transfers a large model's behaviour to a small one. Temperature scaling [15] improves the reliability of confidence scores, which matters when a model should say "retake the photo" instead of guessing.
 
@@ -505,6 +505,55 @@ Code, the per-image audit ledger, the benchmark split index, the released model 
 20. Hayit, T., Erbay, H., Varçın, F., Hayit, F., Akci, N. (2021). Determination of the severity level of yellow rust disease in wheat by using convolutional neural networks. Journal of Plant Pathology 103(3), 923–934 (YELLOW-RUST-19).
 
 ---
+
+## Appendix: all experiments
+
+Every training experiment, as recorded in the result files. Internal = leakage-controlled test split (E11 uses its own random split); S10 = the unseen source; Turkey and Bangladesh = sources held out of the v2 data. All values are macro-F1. E29 is the embedding-similarity check for residual leakage (§7.10), not a model.
+
+| exp | experiment | params (M) | internal | S10 | Turkey | Bangladesh | note |
+|---|---|---|---|---|---|---|---|
+| E01 | EfficientNetV2-S | 20.2 | 0.902 | 0.853 | 0.561 | 0.804 |  |
+| E02 | SigLIP2, linear probe | 92.9 | 0.855 | 0.550 | – | – |  |
+| E03 | BioCLIP 2, linear probe | 304.0 | 0.849 | 0.780 | – | – |  |
+| E04 | DINOv2-L, linear probe | 303.2 | 0.852 | 0.620 | – | – |  |
+| E05 | DINOv2-B | 85.7 | 0.909 | 0.877 | 0.637 | 0.860 |  |
+| E06 | DINOv2-L (expert) | 303.2 | 0.904 | 0.921 | 0.642 | 0.809 |  |
+| E07 | MobileNetV4-M + KD | 8.4 | 0.827 | 0.777 | 0.594 | 0.781 |  |
+| E08 | MobileNetV4-M | 8.4 | 0.853 | 0.755 | 0.617 | 0.663 |  |
+| E09 | MobileNetV4-S + KD | 2.5 | 0.807 | 0.762 | 0.606 | 0.668 |  |
+| E10 | MobileNetV4-S | 2.5 | 0.799 | 0.703 | 0.639 | 0.659 |  |
+| E11 | EfficientNetV2-S, random split | 20.2 | 0.939 | 0.734 | – | – | different test set (random split) |
+| E12 | source identification, all classes | 20.2 | 0.798 | – | – | – | predicts the source, not the disease |
+| E13 | source identification, healthy only | 20.2 | 0.730 | – | – | – | predicts the source, not the disease |
+| E14 | 16-px image border only | 20.2 | 0.799 | 0.545 | – | – |  |
+| E15 | EfficientNetV2-S, 10% of data | 20.2 | 0.672 | 0.474 | – | – |  |
+| E16 | EfficientNetV2-S, 25% of data | 20.2 | 0.798 | 0.575 | – | – |  |
+| E17 | EfficientNetV2-S, 50% of data | 20.2 | 0.860 | 0.777 | – | – |  |
+| E18 | team 3-class data only | 20.2 | 0.963 | 0.945 | – | – | 3 classes only |
+| E19 | MobileNetV4-M + robust KD | 8.4 | 0.844 | 0.767 | 0.599 | 0.824 |  |
+| E20 | MobileNetV4-M, robust, no KD | 8.4 | 0.818 | 0.745 | 0.546 | 0.702 |  |
+| E21 | MobileNetV4-S + robust KD | 2.5 | 0.817 | 0.769 | 0.640 | 0.748 |  |
+| E22 | EfficientNet-B0 + robust KD | 4.0 | 0.873 | 0.823 | 0.629 | 0.804 |  |
+| E23 | EfficientNetV2-S + robust KD | 20.2 | 0.878 | 0.866 | 0.604 | 0.848 |  |
+| E24 | MobileNetV4-M + robust KD, 40 epochs | 8.4 | 0.836 | 0.823 | 0.616 | 0.790 |  |
+| E25 | EfficientNet-B0, v2 data, KD from E06 | 4.0 | 0.884 | 0.823 | 0.630 | 0.805 |  |
+| E26 | DINOv2-L, v2 data (expert) | 303.2 | 0.904 | 0.923 | 0.709 | 0.885 |  |
+| E27 | EfficientNetV2-S, v2 data | 20.2 | 0.892 | 0.817 | 0.674 | 0.788 |  |
+| E28 | EfficientNet-B0, v2 data, KD from E26 (released) | 4.0 | 0.876 | 0.836 | 0.655 | 0.839 |  |
+
+Recall per class for the released model (E28) and its teacher (E26); image counts in brackets.
+
+| class | E28 internal | E26 internal | E28 S10 | E26 S10 |
+|---|---|---|---|---|
+| blast | 0.83 (72) | 0.90 (72) | – | – |
+| fusarium head blight | 0.86 (98) | 0.89 (98) | – | – |
+| healthy | 0.89 (352) | 0.92 (352) | 0.95 (224) | 0.98 (224) |
+| leaf rust | 0.92 (285) | 0.91 (285) | 0.97 (322) | 0.96 (322) |
+| powdery mildew | 0.94 (109) | 0.96 (109) | – | – |
+| septoria | 0.89 (70) | 0.93 (70) | – | – |
+| stem rust | 0.90 (94) | 0.95 (94) | 0.49 (308) | 0.81 (308) |
+| tan spot | 0.76 (76) | 0.75 (76) | – | – |
+| yellow rust | 0.96 (332) | 0.98 (332) | 0.85 (288) | 0.90 (288) |
 
 ## Appendix: reproducibility
 
