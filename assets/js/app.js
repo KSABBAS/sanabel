@@ -36,6 +36,7 @@
 
   // ---------------------------------------------------------------- charts
   const NS = "http://www.w3.org/2000/svg";
+  const PHONE = matchMedia("(max-width: 600px)").matches;
   function el(name, attrs, parent) {
     const n = document.createElementNS(NS, name);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -44,20 +45,21 @@
   }
   // horizontal bars, one series. rows: [{label, value, tip}] ; unit '%' or ''
   function hbar(rows, { max = null, unit = "%" } = {}) {
-    const W = 760, rowH = 30, padL = 150, padR = 70, H = rows.length * rowH + 24;
+    const W = PHONE ? 360 : 760, rowH = PHONE ? 44 : 30, padL = PHONE ? 6 : 150, padR = PHONE ? 56 : 70, H = rows.length * rowH + 24;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
     const mx = max ?? Math.max(...rows.map((r) => r.value)) * 1.05;
     const x = (v) => padL + (W - padL - padR) * (v / mx);
     for (let g = 0; g <= 4; g++) {
       const gv = mx * g / 4, gx = x(gv);
       el("line", { x1: gx, x2: gx, y1: 0, y2: H - 20, class: g ? "grid" : "base" }, svg);
-      el("text", { x: gx, y: H - 4, "text-anchor": "middle" }, svg).textContent = nf(gv, 0) + unit;
+      el("text", { x: gx, y: H - 4, "text-anchor": PHONE && !g ? "start" : "middle" }, svg).textContent = nf(gv, 0) + unit;
     }
     rows.forEach((r, i) => {
-      const y = i * rowH + 6, w = Math.max(0, x(r.value) - padL), h = rowH - 12;
-      el("text", { x: padL - 8, y: y + h / 2 + 4, "text-anchor": "end" }, svg).textContent = r.label;
-      el("path", { d: roundedBar(padL, y, w, h, 4), fill: "var(--series-1)" }, svg);
-      el("text", { x: padL + w + 6, y: y + h / 2 + 4, class: "val" }, svg).textContent = nf(r.value, unit === "%" ? 1 : 0) + unit;
+      const y = i * rowH + 6, w = Math.max(0, x(r.value) - padL), h = PHONE ? 18 : rowH - 12;
+      el("text", PHONE ? { x: padL, y: y + 8 } : { x: padL - 8, y: y + h / 2 + 4, "text-anchor": "end" }, svg).textContent = r.label;
+      const by = PHONE ? y + 14 : y;
+      el("path", { d: roundedBar(padL, by, w, h, 4), fill: "var(--series-1)" }, svg);
+      el("text", { x: padL + w + 6, y: by + h / 2 + 4, class: "val" }, svg).textContent = nf(r.value, unit === "%" ? 1 : 0) + unit;
       const hit = el("rect", { x: 0, y: y - 4, width: W, height: rowH, class: "hit" }, svg);
       hit.addEventListener("mousemove", (e) => showTip(e, r.tip || `${r.label}: ${nf(r.value, 1)}${unit}`));
       hit.addEventListener("mouseleave", hideTip);
@@ -184,26 +186,27 @@
   // grouped horizontal bars: rows [{label, a, b}] with two named series (legend + hover)
   function hbar2(rows, names, { min = 0, max = 1 } = {}) {
     const longest = Math.max(...rows.map((r) => String(r.label).length));
-    const W = 760, padL = Math.min(300, Math.max(120, 14 + longest * 6.6)), padR = 60, bh = 11, gap = 2, rowH = 2 * bh + gap + 14, top = 28;
+    const W = PHONE ? 360 : 760, padL = PHONE ? 6 : Math.min(300, Math.max(120, 14 + longest * 6.6)), padR = PHONE ? 46 : 60, bh = 11, gap = 2, head = PHONE ? 18 : 0, rowH = head + 2 * bh + gap + 14, top = PHONE ? 46 : 28;
     const H = top + rows.length * rowH + 22;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
     const x = (v) => padL + (W - padL - padR) * ((v - min) / (max - min));
-    const legX = [padL, padL + 18 + names[0].length * 7 + 28];          // legend, spaced by name length
+    const legX = PHONE ? [padL, padL] : [padL, padL + 18 + names[0].length * 7 + 28];          // legend: stacked on a phone
     [["var(--series-1)", names[0]], ["var(--series-2)", names[1]]].forEach(([c, n], k) => {
-      el("rect", { x: legX[k], y: 6, width: 12, height: 12, rx: 3, fill: c }, svg);
-      el("text", { x: legX[k] + 18, y: 16 }, svg).textContent = n;
+      const ly = PHONE ? 4 + k * 18 : 6;
+      el("rect", { x: legX[k], y: ly, width: 12, height: 12, rx: 3, fill: c }, svg);
+      el("text", { x: legX[k] + 18, y: ly + 10 }, svg).textContent = n;
     });
     for (let g = 0; g <= 4; g++) {
       const gv = min + (max - min) * g / 4, gx = x(gv);
       el("line", { x1: gx, x2: gx, y1: top - 4, y2: H - 20, class: g ? "grid" : "base" }, svg);
-      el("text", { x: gx, y: H - 4, "text-anchor": "middle" }, svg).textContent = nf(gv, 2);
+      el("text", { x: gx, y: H - 4, "text-anchor": PHONE && !g ? "start" : "middle" }, svg).textContent = nf(gv, 2);
     }
     rows.forEach((r, i) => {
       const y = top + i * rowH;
-      el("text", { x: padL - 8, y: y + bh + 4, "text-anchor": "end" }, svg).textContent = r.label;
+      el("text", PHONE ? { x: padL, y: y + 10 } : { x: padL - 8, y: y + bh + 4, "text-anchor": "end" }, svg).textContent = r.label;
       [[r.a, "var(--series-1)", 0], [r.b, "var(--series-2)", 1]].forEach(([v, c, k]) => {
         if (v == null) return;
-        const yy = y + k * (bh + gap), w = Math.max(0, x(v) - padL);
+        const yy = y + head + k * (bh + gap), w = Math.max(0, x(v) - padL);
         el("path", { d: roundedBar(padL, yy, w, bh, 4), fill: c }, svg);
         el("text", { x: padL + w + 5, y: yy + bh - 1, class: "val", style: "font-size:11px" }, svg).textContent = nf(v, 3);
       });
