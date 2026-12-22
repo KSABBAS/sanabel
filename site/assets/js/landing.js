@@ -24,7 +24,7 @@
       kicker: "مشروع تخرج · علوم الحاسب والذكاء الاصطناعي · 2026",
       h1: "بالطريقة المعتادة، يحقق نموذج تشخيص أمراض القمح 0.94. وعلى صور من مصدر لم يرها من قبل، يحقق 0.73.",
       lead: "دقّقنا 18 مجموعة بيانات عامة لأمراض القمح، ووجدنا أن معظم هذه الفجوة سببه صور مكررة: الصورة نفسها موجودة في بيانات التدريب وفي بيانات الاختبار. بنينا معيار تقييم خاليًا منها، وقِسنا ما يصمد فعلًا في أربع دول، وحوّلنا النتيجة إلى «سنابل»: نموذج حجمه 16 ميجابايت يشخّص 9 حالات للقمح على الهاتف دون إنترنت.",
-      b_paper: "الورقة البحثية (PDF)", b_app: "تطبيق أندرويد", b_report: "تقرير المشروع",
+      b_paper: "الورقة البحثية (PDF)", b_app: "تطبيق أندرويد", b_report: "تقرير المشروع", b_code: "الكود على GitHub",
       st: [["66.8%", "من الصور المنشورة نسخ مكررة"], ["86.8%", "من صور الاختبار لها نسخة في التدريب عند التقسيم العشوائي"],
            ["18", "مصدر بيانات عام، 82,973 ملفًا"], ["29", "تجربة تدريب، من 2.5 إلى 304 مليون معامل"],
            ["4", "دول اختبرنا عليها دون تدريب"]],
@@ -62,7 +62,7 @@
       s9_h: "الملفات",
       files: [["downloads/Sanabel_Paper.pdf", "الورقة البحثية (بالإنجليزية)"], ["downloads/Sanabel_Report_AR.pdf", "تقرير المشروع (عربي)"],
               ["downloads/Sanabel_Report_EN.pdf", "تقرير المشروع (إنجليزي)"], ["downloads/Sanabel_Summary.pdf", "ملخص في صفحة واحدة"],
-              ["downloads/sanabel.apk", "تطبيق أندرويد"], ["downloads/Sanabel_Audit_Notebook.ipynb", "دفتر لإعادة حساب نتائج التدقيق بنفسك (Kaggle)"], ["results.html", "كل النتائج والجداول"], ["https://github.com/KSABBAS/sanabel", "الكود والبيانات على GitHub"]],
+              ["downloads/sanabel.apk", "تطبيق أندرويد"], ["downloads/Sanabel_Audit_Notebook.ipynb", "دفتر لإعادة حساب نتائج التدقيق بنفسك (Kaggle)"], ["downloads/Sanabel_Summary_AR.png", "صورة الملخص (عربي)"], ["downloads/Sanabel_Summary_EN.png", "صورة الملخص (إنجليزي)"], ["downloads/Sanabel_Model.onnx", "النموذج (ONNX)"], ["downloads/Sanabel_Audit_Ledger.csv.gz", "سجل التدقيق لكل صورة"], ["downloads/Sanabel_Benchmark_Split.csv", "تقسيم معيار التقييم"], ["https://github.com/KSABBAS/sanabel/archive/refs/heads/main.zip", "الكود كاملًا (ZIP)"], ["results.html", "كل النتائج والجداول"], ["https://github.com/KSABBAS/sanabel", "الكود والبيانات على GitHub"]],
       foot: "سنابل · مشروع تخرج، كلية الحاسبات والذكاء الاصطناعي، 2026. كل رقم في هذه الصفحة محسوب من ملفات النتائج.",
     },
     en: {
@@ -83,7 +83,7 @@
       kicker: "Graduation project · Computer Science & AI · 2026",
       h1: "Trained the usual way, a wheat disease model scores 0.94. On photos from a source it has never seen, it scores 0.73.",
       lead: "We audited 18 public wheat disease datasets and found that most of this gap comes from duplicated images: the same photo sits in both the training and the test set. We built a benchmark without them, measured what actually holds up in four countries, and turned the result into Sanabel, a 16 MB model that diagnoses nine wheat conditions offline on a phone.",
-      b_paper: "Paper (PDF)", b_app: "Android app", b_report: "Project report",
+      b_paper: "Paper (PDF)", b_app: "Android app", b_report: "Project report", b_code: "Code on GitHub",
       st: [["66.8%", "of published images are duplicates"], ["86.8%", "of test images have a copy in training under a random split"],
            ["18", "public sources, 82,973 files"], ["29", "training experiments, 2.5 M to 304 M parameters"],
            ["4", "countries held out from training"]],
@@ -121,7 +121,7 @@
       s9_h: "Files",
       files: [["downloads/Sanabel_Paper.pdf", "Research paper"], ["downloads/Sanabel_Report_AR.pdf", "Project report (Arabic)"],
               ["downloads/Sanabel_Report_EN.pdf", "Project report (English)"], ["downloads/Sanabel_Summary.pdf", "One-page summary"],
-              ["downloads/sanabel.apk", "Android app"], ["downloads/Sanabel_Audit_Notebook.ipynb", "Notebook to recompute the audit yourself (Kaggle)"], ["results.html", "All results and tables"], ["https://github.com/KSABBAS/sanabel", "Code and data on GitHub"]],
+              ["downloads/sanabel.apk", "Android app"], ["downloads/Sanabel_Audit_Notebook.ipynb", "Notebook to recompute the audit yourself (Kaggle)"], ["downloads/Sanabel_Summary_AR.png", "Summary image (Arabic)"], ["downloads/Sanabel_Summary_EN.png", "Summary image (English)"], ["downloads/Sanabel_Model.onnx", "The model (ONNX)"], ["downloads/Sanabel_Audit_Ledger.csv.gz", "Per-image audit ledger"], ["downloads/Sanabel_Benchmark_Split.csv", "Benchmark split"], ["https://github.com/KSABBAS/sanabel/archive/refs/heads/main.zip", "All code (ZIP)"], ["results.html", "All results and tables"], ["https://github.com/KSABBAS/sanabel", "Code and data on GitHub"]],
       foot: "Sanabel · graduation project, Faculty of Computers and Artificial Intelligence, 2026. Every number on this page is computed from the result files.",
     },
   };
@@ -161,7 +161,7 @@
       return `<div class="cls${focus ? " focus" : ""}"><h4>${lang === "ar" ? ar : en}</h4>${bar(a, "cls_int")}${bar(b, "cls_ext")}</div>`;
     }).join("");
     $("#phones").innerHTML = SHOTS.map((s, i) => `<div class="phone p${i}"><img src="assets/app/${s}.png" alt="" onerror="this.closest('.phone').remove()"></div>`).join("");
-    $("#filelist").innerHTML = t("files").map(([href, label]) => `<a class="file" href="${href}"><span>${label}</span><small dir="ltr">${href.split("/").pop()}</small></a>`).join("");
+    $("#filelist").innerHTML = t("files").map(([href, label]) => `<a class="file" href="${href}" ${href.startsWith("downloads/") || href.endsWith(".zip") ? "download" : 'target="_blank" rel="noopener"'}><span>${label}</span><small dir="ltr">${href.split("/").pop()}</small></a>`).join("");
     gallery();
     const names = TEAM[lang].map((n) => `<span>${n}</span>`).join("");
     const sup = (lang === "ar" ? "إشراف: " : "Supervisor: ") + SUPERVISOR[lang];

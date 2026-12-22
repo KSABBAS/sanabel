@@ -55,6 +55,11 @@ def main():
         shutil.rmtree(OUT)
     web = OUT / "website"
     shutil.copytree(SITE, web, ignore=shutil.ignore_patterns("*.md", ".DS_Store", "model", "samples"))
+    # everything the site offers as a download
+    data = Path("G:/My Drive/Sanabel/data")
+    for src, name in ((SITE / "model/model.onnx", "Sanabel_Model.onnx"), (data / "work/ledger.csv.gz", "Sanabel_Audit_Ledger.csv.gz"),
+                      (data / "packages/sanabel-clean/splits.csv", "Sanabel_Benchmark_Split.csv")):
+        shutil.copy2(src, web / "downloads" / name)
     missing = [p for p in ("index.html", "downloads/Sanabel_Paper.pdf") if not (web / p).exists()]
     if missing:
         sys.exit(f"missing in site/: {missing}")
