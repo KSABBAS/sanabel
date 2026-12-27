@@ -1,0 +1,1004 @@
+{
+ "note": "D-036 audit v2: مصادر عامة جديدة (روسيا، تركيا، بنجلاديش، John Innes، الصين وغيرها) بنفس التدقيق، وبعدين نختبر كل الموديلات القديمة عليها من غير تدريب، وبعدين نعيد تدريب نفس الوصفات بالداتا الزيادة.",
+ "queue": [
+  {
+   "id": "J0001",
+   "rev": 3,
+   "job": "smoke",
+   "params": {
+    "kaggle_dispatch": true,
+    "check_r2": false
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 1,
+   "continue_on_error": true,
+   "max_hours": 1
+  },
+  {
+   "id": "J0003",
+   "rev": 2,
+   "job": "data_audit",
+   "params": {
+    "near_threshold": 6,
+    "chunk_size": 1000,
+    "max_side": 768
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 3,
+   "max_hours": 8,
+   "stall_s": 1200
+  },
+  {
+   "id": "J0004",
+   "rev": 3,
+   "job": "package",
+   "params": {
+    "name": "sanabel-clean",
+    "min_per_class": 300,
+    "ext_sources": [
+     "S10"
+    ],
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "seed": 42,
+    "train_side": 512,
+    "upload": true
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 3,
+   "max_hours": 3,
+   "stall_s": 1800
+  },
+  {
+   "id": "J0007",
+   "rev": 2,
+   "job": "package",
+   "params": {
+    "name": "sanabel-naive2",
+    "split_mode": "naive",
+    "classes_from": "sanabel-clean",
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "seed": 42,
+    "train_side": 512,
+    "upload": true
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 2,
+   "continue_on_error": true,
+   "max_hours": 3,
+   "stall_s": 1800
+  },
+  {
+   "id": "J0005",
+   "rev": 3,
+   "job": "train",
+   "params": {
+    "dataset": "sanabel-clean",
+    "extra_datasets": [
+     "sanabel-naive2"
+    ],
+    "kernel": "sanabel-train-b1",
+    "deadline_h": 10.5,
+    "wait": false,
+    "experiments": [
+     {
+      "id": "E01",
+      "kind": "finetune",
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 15,
+      "eval_corruptions": true,
+      "gpu": 0
+     },
+     {
+      "id": "E05",
+      "kind": "finetune",
+      "model": "vit_base_patch14_dinov2.lvd142m",
+      "img": 224,
+      "epochs": 12,
+      "bs": 64,
+      "lr": 0.0001,
+      "layer_decay": 0.75,
+      "wd": 0.05,
+      "patience": 4,
+      "eval_corruptions": true,
+      "gpu": 0
+     },
+     {
+      "id": "E02",
+      "kind": "probe",
+      "backbone": "open_clip:ViT-B-16-SigLIP2|webli",
+      "gpu": 0
+     },
+     {
+      "id": "E03",
+      "kind": "probe",
+      "backbone": "open_clip:hf-hub:imageomics/bioclip-2",
+      "gpu": 0
+     },
+     {
+      "id": "E04",
+      "kind": "probe",
+      "backbone": "timm:vit_large_patch14_dinov2.lvd142m",
+      "gpu": 0
+     },
+     {
+      "id": "E08",
+      "kind": "finetune",
+      "model": "mobilenetv4_conv_medium.e500_r256_in1k",
+      "img": 224,
+      "epochs": 20,
+      "bs": 64,
+      "lr": 0.0005,
+      "wd": 0.05,
+      "patience": 5,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "gpu": 0
+     },
+     {
+      "id": "E10",
+      "kind": "finetune",
+      "model": "mobilenetv4_conv_small.e2400_r224_in1k",
+      "img": 224,
+      "epochs": 20,
+      "bs": 64,
+      "lr": 0.0005,
+      "wd": 0.05,
+      "patience": 5,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "gpu": 0
+     },
+     {
+      "id": "E11",
+      "kind": "finetune",
+      "package": "sanabel-naive2",
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 15,
+      "gpu": 0
+     },
+     {
+      "id": "E12",
+      "kind": "finetune",
+      "target": "source",
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 8,
+      "gpu": 0
+     },
+     {
+      "id": "E13",
+      "kind": "finetune",
+      "target": "source",
+      "filter_labels": [
+       "healthy"
+      ],
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 8,
+      "gpu": 0
+     },
+     {
+      "id": "E14",
+      "kind": "finetune",
+      "mask": {
+       "keep": "border",
+       "px": 16
+      },
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 10,
+      "gpu": 0
+     },
+     {
+      "id": "E15",
+      "kind": "finetune",
+      "train_frac": 0.1,
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 15,
+      "gpu": 0
+     },
+     {
+      "id": "E16",
+      "kind": "finetune",
+      "train_frac": 0.25,
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 15,
+      "gpu": 0
+     },
+     {
+      "id": "E17",
+      "kind": "finetune",
+      "train_frac": 0.5,
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 15,
+      "gpu": 0
+     },
+     {
+      "id": "E18",
+      "kind": "finetune",
+      "train_sources": [
+       "S0"
+      ],
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 15,
+      "gpu": 0
+     },
+     {
+      "id": "E06",
+      "kind": "finetune",
+      "model": "vit_large_patch14_dinov2.lvd142m",
+      "img": 224,
+      "epochs": 10,
+      "bs": 32,
+      "accum": 2,
+      "lr": 6e-05,
+      "layer_decay": 0.85,
+      "wd": 0.05,
+      "drop_path": 0.2,
+      "grad_ckpt": true,
+      "patience": 4,
+      "eval_corruptions": true,
+      "gpu": 1
+     },
+     {
+      "id": "E07",
+      "kind": "distill",
+      "model": "mobilenetv4_conv_medium.e500_r256_in1k",
+      "img": 224,
+      "epochs": 20,
+      "bs": 64,
+      "lr": 0.0005,
+      "wd": 0.05,
+      "patience": 5,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "teacher_exp": "E06",
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "teacher_dir": "/kaggle/working/out/E06",
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "gpu": 1
+     },
+     {
+      "id": "E09",
+      "kind": "distill",
+      "model": "mobilenetv4_conv_small.e2400_r224_in1k",
+      "img": 224,
+      "epochs": 20,
+      "bs": 64,
+      "lr": 0.0005,
+      "wd": 0.05,
+      "patience": 5,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "teacher_exp": "E06",
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "teacher_dir": "/kaggle/working/out/E06",
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "gpu": 1
+     }
+    ]
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 2,
+   "max_hours": 1,
+   "stall_s": 1800
+  },
+  {
+   "id": "J0006",
+   "rev": 1,
+   "job": "analysis",
+   "params": {
+    "per_bucket": 10
+   },
+   "requires": {
+    "gpu": false
+   },
+   "max_attempts": 2,
+   "continue_on_error": true,
+   "max_hours": 1,
+   "stall_s": 1200
+  },
+  {
+   "id": "J0008",
+   "rev": 2,
+   "job": "train_collect",
+   "params": {
+    "kernel": "sanabel-train-b1",
+    "wait_h": 13
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 3,
+   "max_hours": 14,
+   "stall_s": 1800
+  },
+  {
+   "id": "J0009",
+   "rev": 4,
+   "job": "posthoc",
+   "params": {},
+   "requires": {
+    "gpu": false
+   },
+   "max_attempts": 2,
+   "continue_on_error": true,
+   "max_hours": 2,
+   "stall_s": 1800,
+   "note": "rev4: + residual_leakage_effect (F1 without test images that have a cos>0.95 copy in train)"
+  },
+  {
+   "id": "J0010",
+   "rev": 1,
+   "job": "train",
+   "params": {
+    "dataset": "sanabel-clean",
+    "kernel": "sanabel-train-b2",
+    "kernel_sources": [
+     "ksabbas/sanabel-train-b1"
+    ],
+    "deadline_h": 7,
+    "wait": false,
+    "experiments": [
+     {
+      "id": "E19",
+      "kind": "distill",
+      "model": "mobilenetv4_conv_medium.e500_r256_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0005,
+      "epochs": 25,
+      "patience": 6,
+      "teacher_exp": "E06",
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "gpu": 0
+     },
+     {
+      "id": "E20",
+      "kind": "finetune",
+      "model": "mobilenetv4_conv_medium.e500_r256_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0005,
+      "epochs": 25,
+      "patience": 6,
+      "gpu": 0
+     },
+     {
+      "id": "E21",
+      "kind": "distill",
+      "model": "mobilenetv4_conv_small.e2400_r224_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0005,
+      "epochs": 25,
+      "patience": 6,
+      "teacher_exp": "E06",
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "gpu": 0
+     },
+     {
+      "id": "E24",
+      "kind": "distill",
+      "model": "mobilenetv4_conv_medium.e500_r256_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0005,
+      "epochs": 40,
+      "patience": 10,
+      "teacher_exp": "E06",
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "gpu": 0
+     },
+     {
+      "id": "E22",
+      "kind": "distill",
+      "model": "efficientnet_b0.ra_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0005,
+      "epochs": 25,
+      "patience": 6,
+      "teacher_exp": "E06",
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "gpu": 1
+     },
+     {
+      "id": "E23",
+      "kind": "distill",
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0003,
+      "epochs": 20,
+      "patience": 5,
+      "teacher_exp": "E06",
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "gpu": 1
+     }
+    ]
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 2,
+   "max_hours": 1,
+   "stall_s": 1800,
+   "note": "batch 2: robust distillation (phone degradations in training) from E06 weights of batch 1; held-out motion/lowcontrast"
+  },
+  {
+   "id": "J0011",
+   "rev": 1,
+   "job": "train_collect",
+   "params": {
+    "kernel": "sanabel-train-b2",
+    "wait_h": 8
+   },
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 3,
+   "max_hours": 9,
+   "stall_s": 1800
+  },
+  {
+   "id": "J0012",
+   "rev": 2,
+   "job": "posthoc",
+   "params": {
+    "spec": {
+     "exps": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E24"
+     ],
+     "size_curve": [
+      "E10",
+      "E09",
+      "E21",
+      "E08",
+      "E07",
+      "E19",
+      "E24",
+      "E22",
+      "E01",
+      "E23",
+      "E05",
+      "E06"
+     ],
+     "calibration": [
+      "E06",
+      "E07",
+      "E19",
+      "E22",
+      "E23",
+      "E24"
+     ],
+     "pairs": [
+      [
+       "E19",
+       "E07"
+      ],
+      [
+       "E19",
+       "E20"
+      ],
+      [
+       "E21",
+       "E09"
+      ],
+      [
+       "E24",
+       "E19"
+      ],
+      [
+       "E22",
+       "E19"
+      ],
+      [
+       "E23",
+       "E01"
+      ],
+      [
+       "E23",
+       "E06"
+      ],
+      [
+       "E06",
+       "E01"
+      ],
+      [
+       "E06",
+       "E05"
+      ],
+      [
+       "E07",
+       "E08"
+      ],
+      [
+       "E09",
+       "E10"
+      ],
+      [
+       "E01",
+       "E11"
+      ],
+      [
+       "E22",
+       "E01"
+      ],
+      [
+       "E22",
+       "E07"
+      ],
+      [
+       "E24",
+       "E07"
+      ],
+      [
+       "E22",
+       "E24"
+      ]
+     ],
+     "cascade": {
+      "small": "E22",
+      "expert": "E06"
+     },
+     "corruption_exps": [
+      "E01",
+      "E06",
+      "E07",
+      "E08",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E24"
+     ],
+     "effect_exps": [
+      "E01",
+      "E06",
+      "E07",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E24"
+     ],
+     "leak_exps": [
+      "E04"
+     ],
+     "out_name": "posthoc_b2"
+    }
+   },
+   "requires": {
+    "gpu": false
+   },
+   "max_attempts": 2,
+   "continue_on_error": true,
+   "max_hours": 2,
+   "stall_s": 1800,
+   "note": "rev2: cascade small = E22 (best phone student), more pairs"
+  },
+  {
+   "id": "J0013",
+   "rev": 2,
+   "job": "data_audit",
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true
+   },
+   "max_attempts": 3,
+   "max_hours": 6,
+   "stall_s": 1800,
+   "note": "rev2: rev1 resumed on a new Colab VM with checkpointed fetch steps while the v2 raw files (worker disk) were gone -> every new image 'FileNotFoundError'. Fixed: worker-disk sources are re-fetched when missing, and process() refuses to record missing files.",
+   "params": {
+    "near_threshold": 6,
+    "chunk_size": 1000,
+    "max_side": 768,
+    "work_name": "work_v2",
+    "add_v2_sources": true,
+    "reuse_inventory_from": "work"
+   }
+  },
+  {
+   "id": "J0014",
+   "rev": 2,
+   "job": "package",
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true,
+    "after": [
+     "J0013@2"
+    ]
+   },
+   "max_attempts": 3,
+   "max_hours": 2,
+   "stall_s": 1800,
+   "note": "sanabel-v2 = sanabel-clean unchanged + ext2 (held-out S11 Russia, S12 Turkey, S16 JIC-UK, S19 Bangladesh) + pool (S13,S14,S15,S17,S18) -> train/val/test_new. Pre-registered before any v2 result.",
+   "params": {
+    "name": "sanabel-v2",
+    "split_mode": "v2",
+    "work_name": "work_v2",
+    "base_package": "sanabel-clean",
+    "heldout_sources": [
+     "S11",
+     "S12",
+     "S16",
+     "S19"
+    ],
+    "pool_sources": [
+     "S13",
+     "S14",
+     "S15",
+     "S17",
+     "S18"
+    ],
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "seed": 42,
+    "train_side": 512,
+    "upload": true
+   }
+  },
+  {
+   "id": "J0015",
+   "rev": 2,
+   "job": "train",
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true,
+    "after": [
+     "J0014@2"
+    ]
+   },
+   "max_attempts": 2,
+   "max_hours": 1,
+   "stall_s": 1800,
+   "note": "batch 3: (a) 13 earlier models re-evaluated on ext2 (no retraining); (b) same recipes retrained on v2: E26 expert, E28 lite (KD from E26), E25 lite (KD from E06), E27 EffNetV2-S; E29 DINOv2-L probe (features for near-dup check)",
+   "params": {
+    "dataset": "sanabel-v2",
+    "kernel": "sanabel-train-b3",
+    "kernel_sources": [
+     "ksabbas/sanabel-train-b1",
+     "ksabbas/sanabel-train-b2"
+    ],
+    "deadline_h": 9.5,
+    "wait": false,
+    "experiments": [
+     {
+      "id": "X06",
+      "kind": "evaluate",
+      "weights_exp": "E06",
+      "bs": 64,
+      "gpu": 0
+     },
+     {
+      "id": "X05",
+      "kind": "evaluate",
+      "weights_exp": "E05",
+      "bs": 64,
+      "gpu": 0
+     },
+     {
+      "id": "X01",
+      "kind": "evaluate",
+      "weights_exp": "E01",
+      "bs": 64,
+      "gpu": 0
+     },
+     {
+      "id": "X23",
+      "kind": "evaluate",
+      "weights_exp": "E23",
+      "bs": 64,
+      "gpu": 0
+     },
+     {
+      "id": "X08",
+      "kind": "evaluate",
+      "weights_exp": "E08",
+      "bs": 64,
+      "gpu": 0
+     },
+     {
+      "id": "X10",
+      "kind": "evaluate",
+      "weights_exp": "E10",
+      "bs": 64,
+      "gpu": 0
+     },
+     {
+      "id": "X20",
+      "kind": "evaluate",
+      "weights_exp": "E20",
+      "bs": 64,
+      "gpu": 0
+     },
+     {
+      "id": "E26",
+      "kind": "finetune",
+      "model": "vit_large_patch14_dinov2.lvd142m",
+      "img": 224,
+      "epochs": 10,
+      "bs": 32,
+      "accum": 2,
+      "lr": 6e-05,
+      "layer_decay": 0.85,
+      "wd": 0.05,
+      "drop_path": 0.2,
+      "grad_ckpt": true,
+      "patience": 4,
+      "eval_corruptions": true,
+      "gpu": 0
+     },
+     {
+      "id": "E28",
+      "kind": "distill",
+      "model": "efficientnet_b0.ra_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0005,
+      "epochs": 25,
+      "patience": 6,
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "teacher_exp": "E26",
+      "gpu": 0
+     },
+     {
+      "id": "X07",
+      "kind": "evaluate",
+      "weights_exp": "E07",
+      "bs": 64,
+      "gpu": 1
+     },
+     {
+      "id": "X09",
+      "kind": "evaluate",
+      "weights_exp": "E09",
+      "bs": 64,
+      "gpu": 1
+     },
+     {
+      "id": "X19",
+      "kind": "evaluate",
+      "weights_exp": "E19",
+      "bs": 64,
+      "gpu": 1
+     },
+     {
+      "id": "X21",
+      "kind": "evaluate",
+      "weights_exp": "E21",
+      "bs": 64,
+      "gpu": 1
+     },
+     {
+      "id": "X22",
+      "kind": "evaluate",
+      "weights_exp": "E22",
+      "bs": 64,
+      "gpu": 1
+     },
+     {
+      "id": "X24",
+      "kind": "evaluate",
+      "weights_exp": "E24",
+      "bs": 64,
+      "gpu": 1
+     },
+     {
+      "id": "E25",
+      "kind": "distill",
+      "model": "efficientnet_b0.ra_in1k",
+      "img": 224,
+      "bs": 64,
+      "wd": 0.05,
+      "export_onnx": true,
+      "eval_corruptions": true,
+      "train_phone": 0.5,
+      "lr": 0.0005,
+      "epochs": 25,
+      "patience": 6,
+      "teacher_model": "vit_large_patch14_dinov2.lvd142m",
+      "teacher_img": 224,
+      "kd_T": 4.0,
+      "kd_alpha": 0.7,
+      "teacher_exp": "E06",
+      "gpu": 1
+     },
+     {
+      "id": "E27",
+      "kind": "finetune",
+      "model": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img": 224,
+      "bs": 64,
+      "lr": 0.0003,
+      "wd": 0.05,
+      "patience": 4,
+      "epochs": 15,
+      "eval_corruptions": true,
+      "gpu": 1
+     },
+     {
+      "id": "E29",
+      "kind": "probe",
+      "backbone": "timm:vit_large_patch14_dinov2.lvd142m",
+      "gpu": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "J0016",
+   "rev": 2,
+   "job": "train_collect",
+   "requires": {
+    "gpu": false,
+    "kaggle_auth": true,
+    "after": [
+     "J0015@2"
+    ]
+   },
+   "max_attempts": 3,
+   "max_hours": 12,
+   "stall_s": 1800,
+   "params": {
+    "kernel": "sanabel-train-b3",
+    "wait_h": 11
+   }
+  },
+  {
+   "id": "J0017",
+   "rev": 2,
+   "job": "posthoc_v2",
+   "requires": {
+    "gpu": false,
+    "after": [
+     "J0016@2"
+    ]
+   },
+   "max_attempts": 2,
+   "continue_on_error": true,
+   "max_hours": 2,
+   "stall_s": 1800,
+   "note": "batch 3 analysis: provenance of new sources, per-source F1 + CI, v1 vs v2 McNemar, S12 severity, near-dup check (E29)",
+   "params": {}
+  }
+ ]
+}

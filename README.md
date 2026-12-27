@@ -28,9 +28,12 @@ The full list of limitations is in the paper.
 | `paper/` | the research paper (Markdown source) |
 | `data/ledger.csv.gz` | one row per image: source, path, hashes, label, duplicate cluster and decision |
 | `data/splits.csv` | the benchmark split |
-| `src/sanabel/` | audit, packaging, training and analysis code |
+| [`CODE.md`](CODE.md) | **start here**: which file did each step, from raw downloads to the phone model |
+| `src/sanabel/` | audit, cleaning, packaging, training and analysis code |
+| `experiments/kaggle_runs/` | the three training batches exactly as they ran |
+| `notebooks/` | the controller notebook, the team's first data notebook, the public audit notebook |
+| `control/next.json` | the job queue with every parameter |
 | `scripts/` | figures, documents and website builders |
-| `notebooks/public/` | self-contained notebook that recomputes the duplication and leakage numbers |
 | `app/` | Flutter Android app |
 | `site/` | the website, including the released ONNX model |
 
